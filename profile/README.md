@@ -15,7 +15,7 @@ Your files and your activity stay on your machine. When a tool doesn't know some
 
 <!-- catalog:start -->
 > [!NOTE]
-> **Latest:** **Coverly ROMs** [v0.6.0](https://github.com/MAECLY/coverly-roms/releases/tag/v0.6.0), December 24, 2026
+> **Latest:** **Coverly ROMs** [v0.6.1](https://github.com/MAECLY/coverly-roms/releases/tag/v0.6.1), December 25, 2026
 
 Every product here started as a friction I hit myself: writing standups by hand, printing 300 files 15 at a time, ROMs with no cover art, losing a novel draft. None of them hands that friction to someone else's server.
 
