@@ -96,6 +96,7 @@ test("every product is one closed fold, grouped by category, works last", () => 
   assert.equal(out.match(/^<details>$/gm).length, 7);
   assert.equal(out.match(/^<\/details>$/gm).length, 7);
   assert.doesNotMatch(out, /<details open/);
+  assert.equal(out.match(/<summary><picture><img [^>]+><\/picture> /g).length, 7);
   assert.match(out.split("### For play")[1].split("### ")[0], /Shelf[\s\S]*Toggles/);
   assert.match(out.split("### Not ready yet")[1], /Secret Tool[\s\S]*OpenDesign/);
 });

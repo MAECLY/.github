@@ -122,9 +122,11 @@ function fold(p) {
   if (p.download?.label?.en && linkAllowed(p.download.href, p)) links.push(link(p.download.href, p.download.label.en));
   if (publicRepoName(p)) links.push(link(p.repo, "Source"));
 
+  // <picture> stops GitHub from wrapping the icon in a link to the image, which
+  // would take the click away from the fold.
   const lines = [
     "<details>",
-    `<summary><img src="${esc(p.icon)}" width="20" height="20" align="absmiddle" alt=""> &nbsp;<b>${esc(p.name)}</b> &nbsp;${esc(shortLine(p))}</summary>`,
+    `<summary><picture><img src="${esc(p.icon)}" width="20" height="20" align="absmiddle" alt=""></picture> &nbsp;<b>${esc(p.name)}</b> &nbsp;${esc(shortLine(p))}</summary>`,
     "<br>",
   ];
   if (p.oneLiner?.en) lines.push(`<p>${esc(p.oneLiner.en)}</p>`);

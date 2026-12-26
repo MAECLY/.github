@@ -13,7 +13,7 @@ Local-first tools for problems I ran into myself. The apps keep your files on yo
 ### At the desk
 
 <details>
-<summary><img src="https://maecly.com/products/pluryprint.png" width="20" height="20" align="absmiddle" alt=""> &nbsp;<b>Pluryprint</b> &nbsp;Right-click 5, 50 or 500 files and print them all.</summary>
+<summary><picture><img src="https://maecly.com/products/pluryprint.png" width="20" height="20" align="absmiddle" alt=""></picture> &nbsp;<b>Pluryprint</b> &nbsp;Right-click 5, 50 or 500 files and print them all.</summary>
 <br>
 <p>Right-click 5, 50 or 500 files and print them all. No 15-file Explorer limit, no Adobe, no $149 license.</p>
 <p><b>Runs on:</b> Windows and macOS<br>
@@ -25,7 +25,7 @@ Local-first tools for problems I ran into myself. The apps keep your files on yo
 </details>
 
 <details>
-<summary><img src="https://maecly.com/products/versorium.png" width="20" height="20" align="absmiddle" alt=""> &nbsp;<b>Versorium</b> &nbsp;Offline novel-writing app that keeps every draft as a Git snapshot.</summary>
+<summary><picture><img src="https://maecly.com/products/versorium.png" width="20" height="20" align="absmiddle" alt=""></picture> &nbsp;<b>Versorium</b> &nbsp;Offline novel-writing app that keeps every draft as a Git snapshot.</summary>
 <br>
 <p>Offline novel-writing app that keeps every draft as a Git snapshot. No account, no telemetry, and the AI stays off until you call it.</p>
 <p><b>Runs on:</b> Windows, macOS and Linux<br>
@@ -37,7 +37,7 @@ Local-first tools for problems I ran into myself. The apps keep your files on yo
 </details>
 
 <details>
-<summary><img src="https://maecly.com/products/image-transform-lite.png" width="20" height="20" align="absmiddle" alt=""> &nbsp;<b>Image Transform Lite</b> &nbsp;Batch image processing for Windows, macOS and Linux, with a live before/after preview and reusable presets.</summary>
+<summary><picture><img src="https://maecly.com/products/image-transform-lite.png" width="20" height="20" align="absmiddle" alt=""></picture> &nbsp;<b>Image Transform Lite</b> &nbsp;Batch image processing for Windows, macOS and Linux, with a live before/after preview and reusable presets.</summary>
 <br>
 <p>Batch image processing for Windows, macOS and Linux, with a live before/after preview and reusable presets. Outputs WebP, JPEG, PNG or TIFF.</p>
 <p><b>Runs on:</b> Windows, macOS and Linux · x64 and ARM64<br>
@@ -49,7 +49,7 @@ Local-first tools for problems I ran into myself. The apps keep your files on yo
 </details>
 
 <details>
-<summary><img src="https://maecly.com/products/vpn-fix.png" width="20" height="20" align="absmiddle" alt=""> &nbsp;<b>VPN Fix</b> &nbsp;Native macOS menu-bar app that restores your internet connection after a VPN disconnects.</summary>
+<summary><picture><img src="https://maecly.com/products/vpn-fix.png" width="20" height="20" align="absmiddle" alt=""></picture> &nbsp;<b>VPN Fix</b> &nbsp;Native macOS menu-bar app that restores your internet connection after a VPN disconnects.</summary>
 <br>
 <p>Native macOS menu-bar app that restores your internet connection after a VPN disconnects. Supports 17+ VPN clients.</p>
 <p><b>Runs on:</b> macOS · Source and downloads not public yet<br>
@@ -61,7 +61,7 @@ Local-first tools for problems I ran into myself. The apps keep your files on yo
 ### For play
 
 <details>
-<summary><img src="https://maecly.com/products/coverly-roms.png" width="20" height="20" align="absmiddle" alt=""> &nbsp;<b>Coverly ROMs</b> &nbsp;Finds the ROMs on your handheld's SD card that have no cover art and fills them in.</summary>
+<summary><picture><img src="https://maecly.com/products/coverly-roms.png" width="20" height="20" align="absmiddle" alt=""></picture> &nbsp;<b>Coverly ROMs</b> &nbsp;Finds the ROMs on your handheld's SD card that have no cover art and fills them in.</summary>
 <br>
 <p>Finds the ROMs on your handheld's SD card that have no cover art and fills them in. Dry run first, undo afterwards.</p>
 <p><b>Runs on:</b> Windows, macOS and Linux · Desktop app and CLI<br>
@@ -73,7 +73,7 @@ Local-first tools for problems I ran into myself. The apps keep your files on yo
 </details>
 
 <details>
-<summary><img src="https://maecly.com/products/coverly-shelf.png" width="20" height="20" align="absmiddle" alt=""> &nbsp;<b>Coverly Shelf</b> &nbsp;Browser extension that adds box art and screenshots to 3DS game pages.</summary>
+<summary><picture><img src="https://maecly.com/products/coverly-shelf.png" width="20" height="20" align="absmiddle" alt=""></picture> &nbsp;<b>Coverly Shelf</b> &nbsp;Browser extension that adds box art and screenshots to 3DS game pages.</summary>
 <br>
 <p>Browser extension that adds box art and screenshots to 3DS game pages. Purely cosmetic: it never touches downloads or how the site works.</p>
 <p><b>Runs on:</b> Chrome, Edge and Brave · Manifest V3<br>
@@ -85,7 +85,7 @@ Local-first tools for problems I ran into myself. The apps keep your files on yo
 </details>
 
 <details>
-<summary><img src="https://maecly.com/products/gaming-toggles.png" width="20" height="20" align="absmiddle" alt=""> &nbsp;<b>Gaming Toggles for PC</b> &nbsp;Stream Deck plugin with seven Windows 11 gaming controls on your keys: Game Mode, full-screen gaming mode, pointer precision, power plan A/B and more.</summary>
+<summary><picture><img src="https://maecly.com/products/gaming-toggles.png" width="20" height="20" align="absmiddle" alt=""></picture> &nbsp;<b>Gaming Toggles for PC</b> &nbsp;Stream Deck plugin with seven Windows 11 gaming controls on your keys: Game Mode, full-screen gaming mode, pointer precision, power plan A/B and more.</summary>
 <br>
 <p>Stream Deck plugin with seven Windows 11 gaming controls on your keys: Game Mode, full-screen gaming mode, pointer precision, power plan A/B and more. No admin rights.</p>
 <p><b>Runs on:</b> Stream Deck · Windows 11<br>
@@ -99,7 +99,7 @@ Local-first tools for problems I ran into myself. The apps keep your files on yo
 ### In the browser
 
 <details>
-<summary><img src="https://maecly.com/products/pluryfact.png" width="20" height="20" align="absmiddle" alt=""> &nbsp;<b>Pluryfact</b> &nbsp;Chrome extension that bulk-downloads your electronic tax documents from Ecuador's SRI en Línea: authorised XML, RIDE (PDF) and the TXT report, sorted by year and month in one ZIP.</summary>
+<summary><picture><img src="https://maecly.com/products/pluryfact.png" width="20" height="20" align="absmiddle" alt=""></picture> &nbsp;<b>Pluryfact</b> &nbsp;Chrome extension that bulk-downloads your electronic tax documents from Ecuador's SRI en Línea: authorised XML, RIDE (PDF) and the TXT report, sorted by year and month in one ZIP.</summary>
 <br>
 <p>Chrome extension that bulk-downloads your electronic tax documents from Ecuador's SRI en Línea: authorised XML, RIDE (PDF) and the TXT report, sorted by year and month in one ZIP. Never asks for your password.</p>
 <p><b>Runs on:</b> Chrome · Manifest V3 · No servers, no telemetry<br>
@@ -111,7 +111,7 @@ Local-first tools for problems I ran into myself. The apps keep your files on yo
 </details>
 
 <details>
-<summary><img src="https://maecly.com/products/creatix.png" width="20" height="20" align="absmiddle" alt=""> &nbsp;<b>Creatix YT</b> &nbsp;Free tools for YouTube creators: analyze any public channel, compare up to five side by side, and polish titles, tags, descriptions and thumbnails.</summary>
+<summary><picture><img src="https://maecly.com/products/creatix.png" width="20" height="20" align="absmiddle" alt=""></picture> &nbsp;<b>Creatix YT</b> &nbsp;Free tools for YouTube creators: analyze any public channel, compare up to five side by side, and polish titles, tags, descriptions and thumbnails.</summary>
 <br>
 <p>Free tools for YouTube creators: analyze any public channel, compare up to five side by side, and polish titles, tags, descriptions and thumbnails. No ads, no account needed.</p>
 <p><b>Runs on:</b> Web · English and Spanish<br>
@@ -123,7 +123,7 @@ Local-first tools for problems I ran into myself. The apps keep your files on yo
 ### For making things
 
 <details>
-<summary><img src="https://maecly.com/products/autostand.svg" width="20" height="20" align="absmiddle" alt=""> &nbsp;<b>autostand</b> &nbsp;Your standup, written from what you actually did.</summary>
+<summary><picture><img src="https://maecly.com/products/autostand.svg" width="20" height="20" align="absmiddle" alt=""></picture> &nbsp;<b>autostand</b> &nbsp;Your standup, written from what you actually did.</summary>
 <br>
 <p>Your standup, written from what you actually did. Reads your commits, PRs, AI coding sessions and notes, and files a structured standup every working day.</p>
 <p><b>Runs on:</b> Windows, macOS and Linux · Local model runtime, no account<br>
@@ -135,7 +135,7 @@ Local-first tools for problems I ran into myself. The apps keep your files on yo
 </details>
 
 <details>
-<summary><img src="https://maecly.com/products/id-bridge-ia.svg" width="20" height="20" align="absmiddle" alt=""> &nbsp;<b>ID Bridge IA</b> &nbsp;Chrome extension that tells AI agents driving the browser where they are: tabId, windowId, groupId, a session ID and the Chrome profile.</summary>
+<summary><picture><img src="https://maecly.com/products/id-bridge-ia.svg" width="20" height="20" align="absmiddle" alt=""></picture> &nbsp;<b>ID Bridge IA</b> &nbsp;Chrome extension that tells AI agents driving the browser where they are: tabId, windowId, groupId, a session ID and the Chrome profile.</summary>
 <br>
 <p>Chrome extension that tells AI agents driving the browser where they are: tabId, windowId, groupId, a session ID and the Chrome profile. Declares no host permissions.</p>
 <p><b>Runs on:</b> Chrome · Manifest V3<br>
@@ -149,7 +149,7 @@ Local-first tools for problems I ran into myself. The apps keep your files on yo
 ### Not ready yet
 
 <details>
-<summary><img src="https://maecly.com/products/opendesign.svg" width="20" height="20" align="absmiddle" alt=""> &nbsp;<b>OpenDesign</b> &nbsp;A local-first, bring-your-own-key design tool that will be open source.</summary>
+<summary><picture><img src="https://maecly.com/products/opendesign.svg" width="20" height="20" align="absmiddle" alt=""></picture> &nbsp;<b>OpenDesign</b> &nbsp;A local-first, bring-your-own-key design tool that will be open source.</summary>
 <br>
 <p>A local-first, bring-your-own-key design tool that will be open source. AI design generation runs on your own models, and every artifact stays on disk.</p>
 <p><b>Runs on:</b> Windows, macOS and Linux<br>
@@ -159,7 +159,7 @@ Local-first tools for problems I ran into myself. The apps keep your files on yo
 </details>
 
 <details>
-<summary><img src="https://maecly.com/products/workly-reel.png" width="20" height="20" align="absmiddle" alt=""> &nbsp;<b>WorklyReel</b> &nbsp;Turns a day or a week of Git and GitHub activity into a ready-to-post proof-of-work card, with every claim linked back to its evidence.</summary>
+<summary><picture><img src="https://maecly.com/products/workly-reel.png" width="20" height="20" align="absmiddle" alt=""></picture> &nbsp;<b>WorklyReel</b> &nbsp;Turns a day or a week of Git and GitHub activity into a ready-to-post proof-of-work card, with every claim linked back to its evidence.</summary>
 <br>
 <p>Turns a day or a week of Git and GitHub activity into a ready-to-post proof-of-work card, with every claim linked back to its evidence.</p>
 <p><b>Runs on:</b> Tested on macOS (Apple silicon)<br>
@@ -169,7 +169,7 @@ Local-first tools for problems I ran into myself. The apps keep your files on yo
 </details>
 
 <details>
-<summary><img src="https://maecly.com/products/aurenly.svg" width="20" height="20" align="absmiddle" alt=""> &nbsp;<b>Aurenly</b> &nbsp;Sends the audio of one Chrome tab to the devices you listen on, leaving the rest of your Mac's sound where it is.</summary>
+<summary><picture><img src="https://maecly.com/products/aurenly.svg" width="20" height="20" align="absmiddle" alt=""></picture> &nbsp;<b>Aurenly</b> &nbsp;Sends the audio of one Chrome tab to the devices you listen on, leaving the rest of your Mac's sound where it is.</summary>
 <br>
 <p>Sends the audio of one Chrome tab to the devices you listen on, leaving the rest of your Mac's sound where it is.</p>
 <p><b>Runs on:</b> macOS and Chrome<br>
