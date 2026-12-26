@@ -66,8 +66,8 @@ Local-first tools for problems I ran into myself. The apps work on your machine,
 <p>Finds the ROMs on your handheld's SD card that have no cover art and fills them in. Dry run first, undo afterwards.</p>
 <p><b>Runs on:</b> Windows, macOS and Linux · Desktop app and CLI<br>
 <b>Status:</b> First release<br>
-<b>Version:</b> <a href="https://github.com/MAECLY/coverly-roms/releases/tag/v0.6.2">v0.6.2</a><br>
-<b>Downloads:</b> 989<br>
+<b>Version:</b> <a href="https://github.com/MAECLY/coverly-roms/releases/tag/v0.6.3">v0.6.3</a><br>
+<b>Downloads:</b> 1,090<br>
 <b>License:</b> AGPL-3.0</p>
 <p><a href="https://coverly-roms.maecly.com/en/">Website</a> &nbsp;&nbsp; <a href="https://github.com/MAECLY/coverly-roms/releases/latest">Download</a> &nbsp;&nbsp; <a href="https://github.com/MAECLY/coverly-roms">Source</a></p>
 </details>
