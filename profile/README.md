@@ -15,7 +15,7 @@ Your files and your activity stay on your machine. When a tool doesn't know some
 
 <!-- catalog:start -->
 > [!NOTE]
-> **Latest:** **Coverly ROMs** [v0.6.1](https://github.com/MAECLY/coverly-roms/releases/tag/v0.6.1), December 25, 2026
+> **Latest:** **Coverly ROMs** [v0.6.2](https://github.com/MAECLY/coverly-roms/releases/tag/v0.6.2), December 26, 2026
 
 Every product here started as a friction I hit myself: writing standups by hand, printing 300 files 15 at a time, ROMs with no cover art, losing a novel draft. None of them hands that friction to someone else's server.
 
@@ -50,8 +50,8 @@ Offline novel-writing app that keeps every draft as a Git snapshot. No account, 
 <td width="50%" valign="top">
 <img src="https://maecly.com/products/image-transform-lite.png" width="48" height="48" alt="Image Transform Lite icon"><br>
 <b><a href="https://github.com/MAECLY/image-transform-lite">Image Transform Lite</a></b> <sub>· stable</sub><br>
-Batch image processing for macOS on Apple Silicon, with a live before/after preview and reusable presets. Outputs WebP, JPEG, PNG or TIFF.<br>
-<sub>macOS · Apple Silicon</sub><br><br>
+Batch image processing for Windows, macOS and Linux, with a live before/after preview and reusable presets. Outputs WebP, JPEG, PNG or TIFF.<br>
+<sub>Windows, macOS and Linux · x64 and ARM64</sub><br><br>
 <a href="https://github.com/MAECLY/image-transform-lite/releases/latest"><img src="https://img.shields.io/github/v/release/MAECLY/image-transform-lite?style=flat-square&label=release&color=0E5E6F" alt="Latest release"></a>
 <a href="https://github.com/MAECLY/image-transform-lite/releases/latest"><img src="https://img.shields.io/github/downloads/MAECLY/image-transform-lite/total?style=flat-square&color=0E5E6F" alt="GitHub downloads"></a>
 <img src="https://img.shields.io/badge/license-AGPL--3.0-555?style=flat-square" alt="License: AGPL-3.0"><br>
@@ -80,14 +80,15 @@ Chrome extension that bulk-downloads your electronic tax documents from Ecuador'
 <a href="https://github.com/MAECLY/pluryfact/releases/latest"><img src="https://img.shields.io/github/v/release/MAECLY/pluryfact?style=flat-square&label=release&color=0E5E6F" alt="Latest release"></a>
 <a href="https://github.com/MAECLY/pluryfact/releases/latest"><img src="https://img.shields.io/github/downloads/MAECLY/pluryfact/total?style=flat-square&color=0E5E6F" alt="GitHub downloads"></a>
 <a href="https://chromewebstore.google.com/detail/pluryfact/ibgodfpcihlddbbfaoooehfgbmahipbj"><img src="https://img.shields.io/chrome-web-store/v/ibgodfpcihlddbbfaoooehfgbmahipbj?style=flat-square&label=Chrome%20Web%20Store&color=4285F4" alt="Chrome Web Store version"></a>
+<a href="https://chromewebstore.google.com/detail/pluryfact/ibgodfpcihlddbbfaoooehfgbmahipbj"><img src="https://img.shields.io/badge/Chrome%20Web%20Store-15%20downloads%20%C2%B7%20as%20of%20Dec%2024%2C%202026-0E5E6F?style=flat-square" alt="Chrome Web Store: 15 downloads · as of Dec 24, 2026"></a>
 <img src="https://img.shields.io/badge/license-AGPL--3.0-555?style=flat-square" alt="License: AGPL-3.0"><br>
 <a href="https://pluryfact.maecly.com/en/">Website</a> · <a href="https://chromewebstore.google.com/detail/pluryfact/ibgodfpcihlddbbfaoooehfgbmahipbj">Chrome Web Store</a>
 </td>
 <td width="50%" valign="top">
 <img src="https://maecly.com/products/creatix.png" width="48" height="48" alt="Creatix YT icon"><br>
-<b><a href="https://creatix-yt.maecly.com/en">Creatix YT</a></b> <sub>· website live</sub><br>
+<b><a href="https://github.com/MAECLY/creatix">Creatix YT</a></b> <sub>· website live</sub><br>
 Free tools for YouTube creators: analyze any public channel, compare up to five side by side, and polish titles, tags, descriptions and thumbnails. No ads, no account needed.<br>
-<sub>Web · English and Spanish. Source coming soon</sub><br><br>
+<sub>Web · English and Spanish</sub><br><br>
 <img src="https://img.shields.io/badge/license-AGPL--3.0-555?style=flat-square" alt="License: AGPL-3.0"><br>
 <a href="https://creatix-yt.maecly.com/en">Website</a>
 </td>
@@ -116,6 +117,7 @@ Browser extension that adds box art and screenshots to 3DS game pages. Purely co
 <a href="https://github.com/MAECLY/coverly-shelf/releases/latest"><img src="https://img.shields.io/github/v/release/MAECLY/coverly-shelf?style=flat-square&label=release&color=0E5E6F" alt="Latest release"></a>
 <a href="https://github.com/MAECLY/coverly-shelf/releases/latest"><img src="https://img.shields.io/github/downloads/MAECLY/coverly-shelf/total?style=flat-square&color=0E5E6F" alt="GitHub downloads"></a>
 <a href="https://chromewebstore.google.com/detail/coverly-shelf/ahafjflkfcijeoaggjhjpgekbchjpfie"><img src="https://img.shields.io/chrome-web-store/v/ahafjflkfcijeoaggjhjpgekbchjpfie?style=flat-square&label=Chrome%20Web%20Store&color=4285F4" alt="Chrome Web Store version"></a>
+<a href="https://chromewebstore.google.com/detail/coverly-shelf/ahafjflkfcijeoaggjhjpgekbchjpfie"><img src="https://img.shields.io/badge/Chrome%20Web%20Store-3%20downloads%20%C2%B7%20as%20of%20Dec%2024%2C%202026-0E5E6F?style=flat-square" alt="Chrome Web Store: 3 downloads · as of Dec 24, 2026"></a>
 <img src="https://img.shields.io/badge/license-AGPL--3.0-555?style=flat-square" alt="License: AGPL-3.0"><br>
 <a href="https://coverly-shelf.maecly.com/en/">Website</a> · <a href="https://chromewebstore.google.com/detail/coverly-shelf/ahafjflkfcijeoaggjhjpgekbchjpfie">Chrome Web Store</a>
 </td>
@@ -128,7 +130,7 @@ Stream Deck plugin with seven Windows 11 gaming controls on your keys: Game Mode
 <sub>Stream Deck · Windows 11</sub><br><br>
 <a href="https://github.com/MAECLY/gaming-toggles/releases/latest"><img src="https://img.shields.io/github/v/release/MAECLY/gaming-toggles?style=flat-square&label=release&color=0E5E6F" alt="Latest release"></a>
 <a href="https://github.com/MAECLY/gaming-toggles/releases/latest"><img src="https://img.shields.io/github/downloads/MAECLY/gaming-toggles/total?style=flat-square&color=0E5E6F" alt="GitHub downloads"></a>
-<a href="https://marketplace.elgato.com/product/gaming-toggles-for-pc-404d89bd-746d-4d2e-ac66-ac87ef96d2e4"><img src="https://img.shields.io/badge/Elgato%20Marketplace-324%20downloads%20%C2%B7%20as%20of%20Oct%2024%2C%202026-0E5E6F?style=flat-square" alt="Elgato Marketplace: 324 downloads · as of Oct 24, 2026"></a>
+<a href="https://marketplace.elgato.com/product/gaming-toggles-for-pc-404d89bd-746d-4d2e-ac66-ac87ef96d2e4"><img src="https://img.shields.io/badge/Elgato%20Marketplace-579%20downloads%20%C2%B7%20as%20of%20Dec%2025%2C%202026-0E5E6F?style=flat-square" alt="Elgato Marketplace: 579 downloads · as of Dec 25, 2026"></a>
 <img src="https://img.shields.io/badge/license-MIT-555?style=flat-square" alt="License: MIT"><br>
 <a href="https://gaming-toggles.maecly.com/en/">Website</a> · <a href="https://marketplace.elgato.com/product/gaming-toggles-for-pc-404d89bd-746d-4d2e-ac66-ac87ef96d2e4">Elgato Marketplace</a>
 </td>
@@ -157,6 +159,7 @@ Chrome extension that tells AI agents driving the browser where they are: tabId,
 <sub>Chrome · Manifest V3</sub><br><br>
 <a href="https://github.com/MAECLY/id-bridge-ia/releases/latest"><img src="https://img.shields.io/github/v/release/MAECLY/id-bridge-ia?style=flat-square&label=release&color=0E5E6F" alt="Latest release"></a>
 <a href="https://chromewebstore.google.com/detail/id-bridge-ia/knfgphmhijlbgdjhcciofodedgdifpij"><img src="https://img.shields.io/chrome-web-store/v/knfgphmhijlbgdjhcciofodedgdifpij?style=flat-square&label=Chrome%20Web%20Store&color=4285F4" alt="Chrome Web Store version"></a>
+<a href="https://chromewebstore.google.com/detail/id-bridge-ia/knfgphmhijlbgdjhcciofodedgdifpij"><img src="https://img.shields.io/badge/Chrome%20Web%20Store-31%20downloads%20%C2%B7%20as%20of%20Dec%2024%2C%202026-0E5E6F?style=flat-square" alt="Chrome Web Store: 31 downloads · as of Dec 24, 2026"></a>
 <img src="https://img.shields.io/badge/license-Proprietary%2C%20source--visible-555?style=flat-square" alt="License: Proprietary, source-visible"><br>
 <a href="https://id-bridge-ia.maecly.com/">Website</a> · <a href="https://chromewebstore.google.com/detail/id-bridge-ia/knfgphmhijlbgdjhcciofodedgdifpij">Chrome Web Store</a>
 </td>
