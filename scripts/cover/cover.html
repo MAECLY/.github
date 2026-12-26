@@ -1,0 +1,57 @@
+<!doctype html>
+<!--
+  Source of profile/cover.png (1280x420) and profile/cover-phone.png (640x860,
+  the "phone" class). Regenerate both with: node scripts/cover/render.mjs
+  Fonts are Inter and Inter Tight (SIL Open Font License), loaded from Google
+  Fonts; icons come from maecly.com. Needs a connection.
+-->
+<html lang="en">
+<meta charset="utf-8">
+<title>MAECLY cover</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@500&display=block">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1280px; height: 420px; padding: 0 72px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: #0B3D45; color: #F4F1E8;
+  }
+  h1 { font: 700 76px/1.02 "Inter Tight"; letter-spacing: -.035em; }
+  p { font: 500 25px/1.3 Inter; margin-top: 22px; color: #D5DEDC; }
+  .m { --cell: 68px; display: grid; grid: auto-flow var(--cell) / repeat(5, var(--cell)); gap: calc(var(--cell) * .16); }
+  .m span { display: grid; place-items: center; border-radius: 22%; background: #F4F1E8; }
+  .m .gold { background: #F2C230; }
+  .m img { width: 68%; height: 68%; border-radius: 24%; }
+
+  .phone body { width: 640px; height: 860px; padding: 56px 48px; flex-direction: column; align-items: flex-start; }
+  .phone h1 { font-size: 82px; }
+  .phone p { font-size: 36px; margin-top: 20px; }
+  .phone .m { --cell: 96px; }
+</style>
+<body>
+<div>
+  <h1>Software that<br>doesn’t lie.</h1>
+  <p>Local-first tools, made in Quito by one person.</p>
+</div>
+<div class="m"></div>
+<script>
+  if (location.hash === "#phone") document.documentElement.className = "phone";
+  // The M of MAECLY: [icon, column, row].
+  const icons = [
+    ["coverly-roms.png", 1, 1], ["pluryprint.png", 2, 1], ["versorium.png", 3, 1], ["gaming-toggles.png", 4, 1], ["opendesign.svg", 5, 1],
+    ["coverly-shelf.png", 1, 2], ["image-transform-lite.png", 3, 2], ["workly-reel.png", 5, 2],
+    ["pluryfact.png", 1, 3], ["autostand.svg", 3, 3], ["aurenly.svg", 5, 3],
+    ["creatix.png", 1, 4], ["id-bridge-ia.svg", 3, 4], ["vpn-fix.png", 5, 4],
+  ];
+  for (const [file, column, row] of icons) {
+    const cell = document.createElement("span");
+    cell.style.gridArea = `${row} / ${column}`;
+    if (file === "opendesign.svg") cell.className = "gold";
+    const img = new Image();
+    img.src = `https://maecly.com/products/${file}`;
+    cell.append(img);
+    document.querySelector(".m").append(cell);
+  }
+</script>
+</body>
+</html>

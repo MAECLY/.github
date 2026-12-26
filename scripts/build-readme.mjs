@@ -15,49 +15,38 @@ export const START = "<!-- catalog:start -->";
 export const END = "<!-- catalog:end -->";
 
 const ORG = "MAECLY";
-const TEAL = "0E5E6F";
-const RECENT_DAYS = 30;
 
+// Heading of each catalog category, in page order. "works" always goes last.
+// A category that is not here still renders, after these, under its own label.
 const HEADINGS = {
-  desktop: "🖥️ Desktop apps",
-  gaming: "🕹️ Gaming & retro",
-  devtools: "🧰 Developer tools",
-  web: "🌐 Web & browser",
-  works: "🔭 In the works",
+  desktop: "At the desk",
+  gaming: "For play",
+  web: "In the browser",
+  devtools: "For making things",
 };
+const WORKS = "works";
+const WORKS_HEADING = "Not ready yet";
 
-const WORKS_EMOJI = { opendesign: "🎨", "workly-reel": "🎞️", aurenly: "🎧" };
-const WORKS_FALLBACK = "▫️";
-
-const INTRO =
-  "Every product here started as a friction I hit myself: writing standups by hand, printing 300 files 15 at a time, ROMs with no cover art, losing a novel draft. None of them hands that friction to someone else's server.";
-
-const WORKS_INTRO =
-  "The product repositories are private while they're being built, and there's nothing to download yet.";
-
-const MONTHS = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December",
-];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 // ---------- small helpers ----------
 
+// Everything generated is HTML with no blank line inside a block, so GitHub
+// never reads catalog text as Markdown and this is the only escaping needed.
 const esc = (s) =>
-  String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-
-// Markdown text inside a list item: keep it literal.
-const mdText = (s) => String(s).replace(/([\\`*_[\]<>])/g, "\\$1");
+  String(s ?? "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 
 const isNum = (n) => typeof n === "number" && Number.isFinite(n) && n > 0;
 
-function longDate(iso) {
-  const d = new Date(iso);
-  return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
-}
-
 function shortDate(iso) {
   const d = new Date(`${String(iso).slice(0, 10)}T00:00:00Z`);
-  return `${MONTHS[d.getUTCMonth()].slice(0, 3)} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
+  return Number.isNaN(d.getTime()) ? null : `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
 }
 
 function joinList(items) {
@@ -65,195 +54,116 @@ function joinList(items) {
   return `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
 }
 
-function lowerFirst(s) {
-  return s ? s[0].toLowerCase() + s.slice(1) : s;
-}
-
-// Shields static badge path segment: "-" and "_" are separators.
-function shieldsText(s) {
-  return encodeURIComponent(String(s)).replace(/-/g, "--").replace(/_/g, "__");
-}
-
-function staticBadge(label, message, color) {
-  return `https://img.shields.io/badge/${shieldsText(label)}-${shieldsText(message)}-${color}?style=flat-square`;
-}
-
 function fmtCount(n) {
   return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
 
 // The public GitHub repo name of a product, or null. The catalog only sets
-// `repo` for public repositories; everything else under github.com/MAECLY is
-// treated as private and never linked.
+// "repo" for public repositories; everything else under github.com/MAECLY is
+// treated as private and never linked. Landing repositories are never linked.
 function publicRepoName(p) {
   const m = typeof p.repo === "string" && p.repo.match(/^https:\/\/github\.com\/MAECLY\/([A-Za-z0-9._-]+)\/?$/);
-  return m ? m[1] : null;
+  return m && !/-landing$/i.test(m[1]) ? m[1] : null;
 }
 
 function linkAllowed(url, p) {
   if (typeof url !== "string" || !/^https:\/\//.test(url)) return false;
-  const m = url.match(/^https:\/\/github\.com\/MAECLY\/([A-Za-z0-9._-]+)/i);
+  const m = url.match(/^https:\/\/(?:www\.)?github\.com\/MAECLY\/([A-Za-z0-9._-]+)/i);
   if (!m) return true;
   return m[1] === publicRepoName(p);
 }
 
-const siteOf = (p) => (p.site && linkAllowed(p.site.en, p) ? p.site.en : null);
-
-function hostOf(url) {
-  return new URL(url).host;
-}
-
-function cwsId(href) {
-  const m = typeof href === "string" && href.match(/^https:\/\/chromewebstore\.google\.com\/detail\/(?:[^/]+\/)?([a-p]{32})/);
-  return m ? m[1] : null;
-}
+const link = (url, text) => `<a href="${esc(url)}">${esc(text)}</a>`;
 
 // ---------- rendering ----------
+
+// The line that stays visible: the catalog's "short", or the first sentence
+// of the description while the catalog does not have it.
+export function shortLine(p) {
+  const text = (p.short?.en || p.oneLiner?.en || "").replace(/\s+/g, " ").trim();
+  const first = p.short?.en ? text : (text.match(/^.*?[.!?](?=\s+\p{Lu}|$)/u)?.[0] ?? text);
+  return !first || /[.!?]$/.test(first) ? first : `${first}.`;
+}
+
+const canDownload = (p) => Boolean(p.download?.label?.en) && linkAllowed(p.download.href, p);
+
+// Said on the visible line, so nobody opens a fold to learn there is nothing to
+// get. Products in "works" already sit under a heading that says it.
+function notAvailable(p) {
+  const platforms = Array.isArray(p.platforms) ? p.platforms : [];
+  if (p.category === WORKS || !platforms.length || platforms.includes("Web")) return false;
+  return !canDownload(p) && !publicRepoName(p);
+}
 
 function platformLine(p) {
   const platforms = Array.isArray(p.platforms) ? p.platforms : [];
   const note = p.platformNote?.en?.trim() || "";
   const rest = note ? platforms.filter((x) => !note.includes(x)) : platforms;
-  const parts = [];
-  if (rest.length) parts.push(joinList(rest));
-  if (note) parts.push(note);
-  return parts.join(" · ");
+  return [joinList(rest), note].filter(Boolean).join(" · ");
 }
 
-function banner(catalog) {
-  const released = catalog.products
-    .filter((p) => p.latest && p.latest.tag && p.latest.publishedAt)
-    .sort((a, b) =>
-      a.latest.publishedAt === b.latest.publishedAt
-        ? a.slug.localeCompare(b.slug)
-        : a.latest.publishedAt < b.latest.publishedAt ? 1 : -1,
-    );
-  if (!released.length) return null;
-
-  const tag = (p) =>
-    linkAllowed(p.latest.url, p) ? `[${mdText(p.latest.tag)}](${p.latest.url})` : mdText(p.latest.tag);
-
-  const [newest, ...others] = released;
-  let line = `> **Latest:** **${mdText(newest.name)}** ${tag(newest)}, ${longDate(newest.latest.publishedAt)}`;
-
-  const cutoff = new Date(catalog.generatedAt).getTime() - RECENT_DAYS * 86400000;
-  const recent = Number.isFinite(cutoff)
-    ? others.filter((p) => new Date(p.latest.publishedAt).getTime() >= cutoff)
-    : [];
-  if (recent.length) {
-    line += ` · Also new in the last ${RECENT_DAYS} days: ${recent
-      .map((p) => `**${mdText(p.name)}** ${tag(p)}`)
-      .join(", ")}`;
-  }
-  return `> [!NOTE]\n${line}`;
+function downloadsLine(p) {
+  const { github, store, total } = p.downloads ?? {};
+  const through = store?.through && shortDate(store.through);
+  const units = isNum(store?.units) && store.store && through ? store.units : null;
+  const share = units && `on the ${store.store} as of ${through}`;
+  if (units && !isNum(github)) return `${fmtCount(units)} ${share}`;
+  if (!isNum(total)) return isNum(github) ? fmtCount(github) : null;
+  return units ? `${fmtCount(total)} (${fmtCount(units)} ${share})` : fmtCount(total);
 }
 
-function badges(p) {
-  const out = [];
-  const repo = publicRepoName(p);
-  const rr = p.releasesRepo && p.releasesRepo === repo ? p.releasesRepo : null;
-  if (rr) {
-    const releases = `https://github.com/${ORG}/${rr}/releases/latest`;
-    out.push(
-      `<a href="${releases}"><img src="https://img.shields.io/github/v/release/${ORG}/${rr}?style=flat-square&label=release&color=${TEAL}" alt="Latest release"></a>`,
-    );
-    // Only when the catalog has a real, non-zero count: never a placeholder 0.
-    if (isNum(p.downloads?.github)) {
-      out.push(
-        `<a href="${releases}"><img src="https://img.shields.io/github/downloads/${ORG}/${rr}/total?style=flat-square&color=${TEAL}" alt="GitHub downloads"></a>`,
-      );
-    }
-  }
-  const id = cwsId(p.download?.href);
-  if (id) {
-    out.push(
-      `<a href="${esc(p.download.href)}"><img src="https://img.shields.io/chrome-web-store/v/${id}?style=flat-square&label=Chrome%20Web%20Store&color=4285F4" alt="Chrome Web Store version"></a>`,
-    );
-  }
-  const store = p.downloads?.store;
-  if (store && isNum(store.units) && store.store && store.through) {
-    const msg = `${fmtCount(store.units)} downloads · as of ${shortDate(store.through)}`;
-    const img = `<img src="${esc(staticBadge(store.store, msg, TEAL))}" alt="${esc(`${store.store}: ${msg}`)}">`;
-    out.push(p.download?.href && linkAllowed(p.download.href, p) ? `<a href="${esc(p.download.href)}">${img}</a>` : img);
-  }
-  if (p.license) {
-    out.push(`<img src="${esc(staticBadge("license", p.license, "555"))}" alt="License: ${esc(p.license)}">`);
-  }
-  return out;
+function versionLine(p) {
+  if (!p.latest?.tag) return null;
+  return linkAllowed(p.latest.url, p) ? link(p.latest.url, p.latest.tag) : esc(p.latest.tag);
 }
 
-function card(p) {
-  const site = siteOf(p);
-  const repo = publicRepoName(p);
-  const home = repo ? p.repo : site;
-  const name = home ? `<a href="${esc(home)}">${esc(p.name)}</a>` : esc(p.name);
-  const status = p.statusLabel?.en ? ` <sub>· ${esc(lowerFirst(p.statusLabel.en))}</sub>` : "";
-  const platforms = platformLine(p);
+function fold(p) {
+  // Values are HTML already. A fact we don't have is left out.
+  const facts = [
+    ["Runs on", esc(platformLine(p))],
+    ["Status", esc(p.statusLabel?.en)],
+    ["Version", versionLine(p)],
+    ["Downloads", esc(downloadsLine(p))],
+    ["License", esc(p.license)],
+  ].filter(([, value]) => value);
 
   const links = [];
-  if (site) links.push(`<a href="${esc(site)}">Website</a>`);
-  if (p.download?.href && p.download.label?.en && linkAllowed(p.download.href, p)) {
-    links.push(`<a href="${esc(p.download.href)}">${esc(p.download.label.en)}</a>`);
-  }
+  if (linkAllowed(p.site?.en, p)) links.push(link(p.site.en, "Website"));
+  if (canDownload(p)) links.push(link(p.download.href, p.download.label.en));
+  if (publicRepoName(p)) links.push(link(p.repo, "Source"));
 
+  const visible = esc(shortLine(p));
+  const full = esc(p.oneLiner?.en);
+  const note = notAvailable(p) ? " <i>Not available yet.</i>" : "";
+
+  // <picture> stops GitHub from wrapping the icon in a link to the image, which
+  // would take the click away from the fold.
   const lines = [
-    `<td width="50%" valign="top">`,
-    `<img src="${esc(p.icon)}" width="48" height="48" alt="${esc(p.name)} icon"><br>`,
-    `<b>${name}</b>${status}<br>`,
-    `${esc(p.oneLiner?.en ?? "")}${platforms ? `<br>\n<sub>${esc(platforms)}</sub>` : ""}<br><br>`,
+    "<details>",
+    `<summary><picture><img src="${esc(p.icon)}" width="20" height="20" align="absmiddle" alt=""></picture> &nbsp;<b>${esc(p.name)}</b> &nbsp;${visible}${note}</summary>`,
+    "<br>",
   ];
-  const b = badges(p);
-  if (b.length) {
-    b[b.length - 1] += links.length ? "<br>" : "";
-    lines.push(...b);
-  }
-  if (links.length) lines.push(links.join(" · "));
-  lines.push(`</td>`);
+  if (full && full !== visible) lines.push(`<p>${full}</p>`);
+  if (facts.length) lines.push(`<p>${facts.map(([k, v]) => `<b>${k}:</b> ${v}`).join("<br>\n")}</p>`);
+  if (links.length) lines.push(`<p>${links.join(" &nbsp;&nbsp; ")}</p>`);
+  lines.push("</details>");
   return lines.join("\n");
 }
 
-function table(products) {
-  const rows = ["<table>"];
-  for (let i = 0; i < products.length; i += 2) {
-    rows.push("<tr>", card(products[i]));
-    rows.push(products[i + 1] ? card(products[i + 1]) : `<td width="50%" valign="top"></td>`);
-    rows.push("</tr>");
-  }
-  rows.push("</table>");
-  return rows.join("\n");
-}
-
-function worksItem(p) {
-  const emoji = WORKS_EMOJI[p.slug] ?? WORKS_FALLBACK;
-  const status = p.statusLabel?.en ? ` · ${mdText(lowerFirst(p.statusLabel.en))}` : "";
-  let line = `- ${emoji} **${mdText(p.name)}**${status}: ${mdText(lowerFirst(p.oneLiner?.en ?? ""))}`;
-  const links = [];
-  const site = siteOf(p);
-  if (site) links.push(`[${hostOf(site)}](${site})`);
-  const repo = publicRepoName(p);
-  if (repo) links.push(`[${repo.endsWith("-landing") ? "landing page source" : "source"}](${p.repo})`);
-  if (links.length) line += ` ${links.join(" · ")}`;
-  return line;
-}
-
-function heading(cat) {
-  return `## ${HEADINGS[cat.id] ?? cat.label?.en ?? cat.id}`;
-}
-
 export function renderCatalog(catalog) {
-  const parts = [];
-  const b = banner(catalog);
-  if (b) parts.push(b);
-  parts.push(INTRO, "---");
+  const labels = new Map(catalog.categories.map((c) => [c.id, c.label?.en]));
+  const known = Object.keys(HEADINGS);
+  // Also covers a product whose category is missing from the catalog's list.
+  const others = [...labels.keys(), ...catalog.products.map((p) => p.category)].filter(
+    (id) => id !== WORKS && !known.includes(id),
+  );
 
-  for (const cat of catalog.categories) {
-    const products = catalog.products.filter((p) => p.category === cat.id);
+  const parts = [];
+  for (const id of new Set([...known, ...others, WORKS])) {
+    const products = catalog.products.filter((p) => p.category === id);
     if (!products.length) continue;
-    if (cat.id === "works") {
-      parts.push(heading(cat), WORKS_INTRO, products.map(worksItem).join("\n"));
-    } else {
-      parts.push(heading(cat), table(products));
-    }
+    const heading = id === WORKS ? WORKS_HEADING : known.includes(id) ? HEADINGS[id] : labels.get(id) || id;
+    parts.push(`### ${esc(heading)}`, ...products.map(fold));
   }
   return parts.join("\n\n");
 }
