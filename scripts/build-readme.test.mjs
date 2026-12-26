@@ -129,8 +129,27 @@ test("the visible line uses short, or the first sentence of the description", ()
   assert.equal(shortLine({ oneLiner: { en: "No stop here" } }), "No stop here.");
   assert.equal(shortLine({}), "");
   assert.doesNotThrow(() => validateCatalog(fixture()), "short is optional");
-  const c = withProduct({ slug: "a", name: "A", short: { en: "Tiny line", es: "x" }, oneLiner: { en: "Full text.", es: "x" } });
+  const c = withProduct({ slug: "a", name: "A", platforms: ["Web"], short: { en: "Tiny line", es: "x" }, oneLiner: { en: "Full text.", es: "x" } });
   assert.match(renderCatalog(c), /<b>A<\/b> &nbsp;Tiny line\.<\/summary>\n<br>\n<p>Full text\.<\/p>/);
+});
+
+test("the description is not repeated when it is already the visible line", () => {
+  const one = foldOf(renderCatalog(withProduct({ slug: "a", name: "A", oneLiner: { en: "One sentence only." } })), "A");
+  assert.equal(one.match(/One sentence only\./g).length, 1);
+  const two = foldOf(renderCatalog(withProduct({ slug: "a", name: "A", oneLiner: { en: "First. Second." } })), "A");
+  assert.match(two, /<p>First\. Second\.<\/p>/);
+});
+
+test("the visible line says when there is nothing to get yet", () => {
+  const says = (over) => /<i>Not available yet\.<\/i><\/summary>/.test(renderCatalog(withProduct({ slug: "a", ...over })));
+  const download = { href: "https://store.example/a", label: { en: "Store" } };
+  assert.equal(says({}), true);
+  assert.equal(says({ download }), false);
+  assert.equal(says({ repo: "https://github.com/MAECLY/a" }), false);
+  assert.equal(says({ platforms: ["Web"] }), false);
+  assert.equal(says({ category: "works" }), false, "its heading already says it");
+  assert.equal(says({ platforms: undefined }), false, "unknown platform: claim nothing");
+  assert.equal(says({ download: { ...download, href: "https://github.com/MAECLY/private/releases" } }), true, "a dropped link is no download");
 });
 
 test("a fold holds the facts, with the version linked to its release", () => {
@@ -139,7 +158,7 @@ test("a fold holds the facts, with the version linked to its release", () => {
   assert.match(f, /<b>Status:<\/b> Stable<br>/);
   assert.match(f, /<b>Version:<\/b> <a href="https:\/\/github\.com\/MAECLY\/alpha\/releases\/tag\/v1\.0\.0">v1\.0\.0<\/a><br>/);
   assert.match(f, /<b>Downloads:<\/b> 1,200<br>/);
-  assert.match(f, /<b>Licence:<\/b> AGPL-3\.0<\/p>/);
+  assert.match(f, /<b>License:<\/b> AGPL-3\.0<\/p>/);
   assert.match(f, />Website<\/a> &nbsp;&nbsp; <a [^>]+>Download<\/a> &nbsp;&nbsp; <a href="https:\/\/github\.com\/MAECLY\/alpha">Source<\/a>/);
 });
 

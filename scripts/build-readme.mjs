@@ -85,6 +85,16 @@ export function shortLine(p) {
   return !first || /[.!?]$/.test(first) ? first : `${first}.`;
 }
 
+const canDownload = (p) => Boolean(p.download?.label?.en) && linkAllowed(p.download.href, p);
+
+// Said on the visible line, so nobody opens a fold to learn there is nothing to
+// get. Products in "works" already sit under a heading that says it.
+function notAvailable(p) {
+  const platforms = Array.isArray(p.platforms) ? p.platforms : [];
+  if (p.category === WORKS || !platforms.length || platforms.includes("Web")) return false;
+  return !canDownload(p) && !publicRepoName(p);
+}
+
 function platformLine(p) {
   const platforms = Array.isArray(p.platforms) ? p.platforms : [];
   const note = p.platformNote?.en?.trim() || "";
@@ -114,22 +124,26 @@ function fold(p) {
     ["Status", esc(p.statusLabel?.en)],
     ["Version", versionLine(p)],
     ["Downloads", esc(downloadsLine(p))],
-    ["Licence", esc(p.license)],
+    ["License", esc(p.license)],
   ].filter(([, value]) => value);
 
   const links = [];
   if (linkAllowed(p.site?.en, p)) links.push(link(p.site.en, "Website"));
-  if (p.download?.label?.en && linkAllowed(p.download.href, p)) links.push(link(p.download.href, p.download.label.en));
+  if (canDownload(p)) links.push(link(p.download.href, p.download.label.en));
   if (publicRepoName(p)) links.push(link(p.repo, "Source"));
+
+  const visible = esc(shortLine(p));
+  const full = esc(p.oneLiner?.en);
+  const note = notAvailable(p) ? " <i>Not available yet.</i>" : "";
 
   // <picture> stops GitHub from wrapping the icon in a link to the image, which
   // would take the click away from the fold.
   const lines = [
     "<details>",
-    `<summary><picture><img src="${esc(p.icon)}" width="20" height="20" align="absmiddle" alt=""></picture> &nbsp;<b>${esc(p.name)}</b> &nbsp;${esc(shortLine(p))}</summary>`,
+    `<summary><picture><img src="${esc(p.icon)}" width="20" height="20" align="absmiddle" alt=""></picture> &nbsp;<b>${esc(p.name)}</b> &nbsp;${visible}${note}</summary>`,
     "<br>",
   ];
-  if (p.oneLiner?.en) lines.push(`<p>${esc(p.oneLiner.en)}</p>`);
+  if (full && full !== visible) lines.push(`<p>${full}</p>`);
   if (facts.length) lines.push(`<p>${facts.map(([k, v]) => `<b>${k}:</b> ${v}`).join("<br>\n")}</p>`);
   if (links.length) lines.push(`<p>${links.join(" &nbsp;&nbsp; ")}</p>`);
   lines.push("</details>");
