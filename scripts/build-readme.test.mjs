@@ -5,7 +5,7 @@ import { mkdtemp, readFile, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-import { build, renderCatalog, applyToReadme, validateCatalog, dropNonPublicRepos, START, END } from "./build-readme.mjs";
+import { build, renderCatalog, shortLine, applyToReadme, validateCatalog, dropNonPublicRepos, START, END } from "./build-readme.mjs";
 
 const fixture = () => ({
   schema: 1,
@@ -86,51 +86,107 @@ const privateFixture = () => {
 
 const README = `# Header\n\nHand-written intro.\n\n${START}\nold generated text v9.9.9\n${END}\n\n---\n\n## How I build\n\nHand-written.\n`;
 
-const cells = (html) => html.match(/<td width="50%" valign="top">/g)?.length ?? 0;
+const headings = (md) => [...md.matchAll(/^### (.+)$/gm)].map((m) => m[1]);
+const foldOf = (md, name) => md.split("<details>").find((f) => f.includes(`<b>${name}</b>`));
+const withProduct = (over) => ({ ...privateFixture(), products: [product(over)] });
 
-test("odd product counts get an empty second cell", () => {
+test("every product is one closed fold, grouped by category, works last", () => {
   const out = renderCatalog(privateFixture());
-  const desktop = out.split("## 🖥️ Desktop apps")[1].split("## ")[0];
-  assert.equal(cells(desktop), 4, "3 products + 1 empty cell");
-  assert.match(desktop, /<td width="50%" valign="top"><\/td>\n<\/tr>\n<\/table>/);
-  const gaming = out.split("## 🕹️ Gaming & retro")[1].split("## ")[0];
-  assert.equal(cells(gaming), 2);
-  assert.doesNotMatch(gaming, /<td width="50%" valign="top"><\/td>/);
+  assert.deepEqual(headings(out), ["At the desk", "For play", "Not ready yet"]);
+  assert.equal(out.match(/^<details>$/gm).length, 7);
+  assert.equal(out.match(/^<\/details>$/gm).length, 7);
+  assert.doesNotMatch(out, /<details open/);
+  assert.match(out.split("### For play")[1].split("### ")[0], /Shelf[\s\S]*Toggles/);
+  assert.match(out.split("### Not ready yet")[1], /Secret Tool[\s\S]*OpenDesign/);
 });
 
-test("categories render in catalog order and empty ones are skipped", () => {
+test("no badges, no tables, no banner", () => {
   const out = renderCatalog(privateFixture());
-  const headings = out.match(/^## .+$/gm);
-  assert.deepEqual(headings, ["## 🖥️ Desktop apps", "## 🕹️ Gaming & retro", "## 🔭 In the works"]);
+  assert.doesNotMatch(out, /shields\.io|<table|<td|\[!NOTE\]/);
 });
 
-test("Chrome Web Store product gets the CWS version badge", () => {
-  const out = renderCatalog(privateFixture());
-  assert.match(
-    out,
-    /<a href="https:\/\/chromewebstore\.google\.com\/detail\/shelf\/ahafjflkfcijeoaggjhjpgekbchjpfie"><img src="https:\/\/img\.shields\.io\/chrome-web-store\/v\/ahafjflkfcijeoaggjhjpgekbchjpfie\?style=flat-square&label=Chrome%20Web%20Store&color=4285F4"/,
+test("a new product or category needs no code change", () => {
+  const c = privateFixture();
+  c.categories.splice(1, 0, { id: "audio", label: { en: "Audio & music", es: "Audio" } });
+  c.products.unshift(
+    product({ slug: "tuner", name: "Tuner", category: "audio" }),
+    product({ slug: "stray", name: "Stray", category: "unlisted" }),
+    product({ slug: "tab", name: "Tab", category: "web" }),
+    product({ slug: "cli", name: "Cli", category: "devtools" }),
   );
-  assert.equal(out.match(/chrome-web-store\/v\//g).length, 1, "only the CWS product");
-  assert.match(out, /<sub>· on the Chrome Web Store<\/sub>/);
+  const out = renderCatalog(c);
+  assert.deepEqual(headings(out), [
+    "At the desk", "For play", "In the browser", "For making things", "Audio &amp; music", "unlisted", "Not ready yet",
+  ]);
+  assert.ok(foldOf(out, "Tuner") && foldOf(out, "Stray"));
 });
 
-test("store downloads product gets a static badge with units and date", () => {
-  const out = renderCatalog(privateFixture());
-  assert.match(out, /img\.shields\.io\/badge\/Elgato%20Marketplace-1%2C324%20downloads%20%C2%B7%20as%20of%20Oct%2024%2C%202026-0E5E6F/);
-  assert.match(out, /alt="Elgato Marketplace: 1,324 downloads · as of Oct 24, 2026"/);
+test("the visible line uses short, or the first sentence of the description", () => {
+  assert.equal(shortLine({ short: { en: "Prints 5 files" }, oneLiner: { en: "Long. Text." } }), "Prints 5 files.");
+  assert.equal(shortLine({ short: { en: "Ready?" } }), "Ready?");
+  assert.equal(shortLine({ oneLiner: { en: "Prints v1.2 files. No Adobe." } }), "Prints v1.2 files.");
+  assert.equal(shortLine({ oneLiner: { en: "No stop here" } }), "No stop here.");
+  assert.equal(shortLine({}), "");
+  assert.doesNotThrow(() => validateCatalog(fixture()), "short is optional");
+  const c = withProduct({ slug: "a", name: "A", short: { en: "Tiny line", es: "x" }, oneLiner: { en: "Full text.", es: "x" } });
+  assert.match(renderCatalog(c), /<b>A<\/b> &nbsp;Tiny line\.<\/summary>\n<br>\n<p>Full text\.<\/p>/);
 });
 
-test("release and downloads badges are dynamic; no hard-coded versions or zero counts", () => {
-  const out = renderCatalog(privateFixture());
-  assert.match(out, /img\.shields\.io\/github\/v\/release\/MAECLY\/alpha\?style=flat-square&label=release&color=0E5E6F/);
-  assert.match(out, /img\.shields\.io\/github\/downloads\/MAECLY\/alpha\/total\?style=flat-square&color=0E5E6F/);
-  // Beta has no known download count: no downloads badge rather than a 0.
-  assert.doesNotMatch(out, /downloads\/MAECLY\/beta/);
-  assert.doesNotMatch(out, /badge\/release-v/);
-  assert.match(out, /img\.shields\.io\/badge\/license-AGPL--3\.0-555\?style=flat-square/);
+test("a fold holds the facts, with the version linked to its release", () => {
+  const f = foldOf(renderCatalog(privateFixture()), "Alpha");
+  assert.match(f, /<b>Runs on:<\/b> macOS<br>/);
+  assert.match(f, /<b>Status:<\/b> Stable<br>/);
+  assert.match(f, /<b>Version:<\/b> <a href="https:\/\/github\.com\/MAECLY\/alpha\/releases\/tag\/v1\.0\.0">v1\.0\.0<\/a><br>/);
+  assert.match(f, /<b>Downloads:<\/b> 1,200<br>/);
+  assert.match(f, /<b>Licence:<\/b> AGPL-3\.0<\/p>/);
+  assert.match(f, />Website<\/a> &nbsp;&nbsp; <a [^>]+>Download<\/a> &nbsp;&nbsp; <a href="https:\/\/github\.com\/MAECLY\/alpha">Source<\/a>/);
 });
 
-test("works product with a private repo is never linked", async () => {
+test("platforms keep their note without repeating a name", () => {
+  const runs = (platforms, en) =>
+    renderCatalog(withProduct({ slug: "a", platforms, platformNote: en && { en } })).match(/Runs on:<\/b> (.*?)<br>/)[1];
+  assert.equal(runs(["Windows", "macOS", "Linux"], "Desktop app and CLI"), "Windows, macOS and Linux · Desktop app and CLI");
+  assert.equal(runs(["Chrome"], "Chrome and Edge"), "Chrome and Edge");
+  assert.equal(runs(["Web"], null), "Web");
+});
+
+test("store downloads carry the store and the date", () => {
+  assert.match(
+    foldOf(renderCatalog(privateFixture()), "Toggles"),
+    /<b>Downloads:<\/b> 1,334 \(1,324 on the Elgato Marketplace as of Oct 24, 2026\)<br>/,
+  );
+  const only = withProduct({
+    slug: "a", downloads: { github: null, store: { store: "Chrome Web Store", units: 31, through: "2026-12-24" }, total: 31 },
+  });
+  assert.match(renderCatalog(only), /<b>Downloads:<\/b> 31 on the Chrome Web Store as of Dec 24, 2026<br>/);
+});
+
+test("unknown facts are left out, never shown as 0 or as an empty label", () => {
+  const gamma = foldOf(renderCatalog(privateFixture()), "Gamma");
+  assert.doesNotMatch(gamma, /Version|Downloads|Source/);
+  const zero = renderCatalog(withProduct({ slug: "a", downloads: { github: 0, store: null, total: 0 } }));
+  assert.doesNotMatch(zero, /Downloads/);
+  const bare = renderCatalog({
+    ...fixture(),
+    products: [{ slug: "b", name: "Bare", category: "works", icon: "https://maecly.com/products/b.png" }],
+  });
+  assert.doesNotMatch(bare, /undefined|null|<p>|:<\/b>/);
+});
+
+test("catalog text cannot inject HTML or Markdown", () => {
+  const out = renderCatalog(withProduct({
+    slug: "a", name: '<img src=x> "q"', oneLiner: { en: "One\n\n# Two </details> [x](https://evil.example) & more" },
+    site: { en: "javascript:alert(1)" }, latest: { tag: "<b>v1", url: "http://plain.example" },
+  }));
+  assert.match(out, /<b>&lt;img src=x&gt; &quot;q&quot;<\/b>/);
+  assert.match(out, /<p>One # Two &lt;\/details&gt; \[x\]\(https:\/\/evil\.example\) &amp; more<\/p>/);
+  assert.match(out, /Version:<\/b> &lt;b&gt;v1/);
+  assert.doesNotMatch(out, /javascript:|plain\.example/);
+  // A blank line inside the fold would hand the rest to the Markdown parser.
+  assert.doesNotMatch(out.slice(out.indexOf("<details>")), /\n\s*\n/);
+});
+
+test("a private or landing repository is never linked", async () => {
   // Even if the catalog wrongly sends a private repo, the GitHub visibility check drops it.
   const checked = await dropNonPublicRepos(fixture(), respond(null));
   assert.equal(checked.products.find((p) => p.slug === "secret-tool").repo, null);
@@ -138,19 +194,18 @@ test("works product with a private repo is never linked", async () => {
   for (const c of [checked, privateFixture()]) {
     const out = renderCatalog(c);
     assert.doesNotMatch(out, /secret-tool-private-thing/);
-    const works = out.split("## 🔭 In the works")[1];
-    assert.match(works, /The product repositories are private while they're being built, and there's nothing to download yet\./);
-    assert.match(works, /^- ▫️ \*\*Secret Tool\*\* · proof of concept: does a thing\. \[secret\.maecly\.com\]\(https:\/\/secret\.maecly\.com\)$/m);
-    assert.match(works, /^- 🎨 \*\*OpenDesign\*\*/m);
+    assert.match(foldOf(out, "Secret Tool"), /<p><a href="https:\/\/secret\.maecly\.com">Website<\/a><\/p>/);
   }
+  const landing = "https://github.com/MAECLY/a-landing";
+  const out = renderCatalog(withProduct({
+    slug: "a", repo: landing, latest: { tag: "v1", url: `${landing}/releases/tag/v1` }, download: { href: `${landing}/releases`, label: { en: "Download" } },
+  }));
+  assert.doesNotMatch(out, /-landing/);
 });
 
-test("banner names the newest release and the ones from the last 30 days", () => {
-  const out = renderCatalog(privateFixture());
-  const banner = out.split("\n\n")[0];
-  assert.match(banner, /^> \[!NOTE\]\n> \*\*Latest:\*\* \*\*Alpha\*\* \[v1\.0\.0\]\(https:\/\/github\.com\/MAECLY\/alpha\/releases\/tag\/v1\.0\.0\), November 8, 2026/);
-  assert.match(banner, /\*\*Shelf\*\* \[v0\.3\.0\]/);
-  assert.doesNotMatch(banner, /Beta/, "older than 30 days");
+test("a new timestamp alone changes nothing", () => {
+  const later = { ...fixture(), generatedAt: "2027-01-31T00:00:00.000Z" };
+  assert.equal(renderCatalog(later), renderCatalog(fixture()));
 });
 
 test("output is deterministic and only touches the marked region", () => {
