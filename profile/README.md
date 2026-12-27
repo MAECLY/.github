@@ -16,10 +16,10 @@ Local-first tools for problems I ran into myself. The apps work on your machine,
 <summary><picture><img src="https://maecly.com/products/pluryprint.png" width="20" height="20" align="absmiddle" alt=""></picture> &nbsp;<b>Pluryprint</b> &nbsp;Prints 5, 50 or 500 files from one right-click.</summary>
 <br>
 <p>Right-click 5, 50 or 500 files and print them all. No 15-file Explorer limit, no Adobe, no $149 license.</p>
-<p><b>Runs on:</b> Windows and macOS<br>
+<p><b>Runs on:</b> Windows and macOS · Linux not yet tested on a real computer<br>
 <b>Status:</b> Pre-alpha preview<br>
 <b>Version:</b> <a href="https://github.com/MAECLY/pluryprint/releases/tag/v0.0.6">v0.0.6</a><br>
-<b>Downloads:</b> 579<br>
+<b>Downloads:</b> 603<br>
 <b>License:</b> AGPL-3.0</p>
 <p><a href="https://pluryprint.maecly.com/en/">Website</a> &nbsp;&nbsp; <a href="https://github.com/MAECLY/pluryprint/releases/latest">Download</a> &nbsp;&nbsp; <a href="https://github.com/MAECLY/pluryprint">Source</a></p>
 </details>
@@ -31,7 +31,7 @@ Local-first tools for problems I ran into myself. The apps work on your machine,
 <p><b>Runs on:</b> Windows, macOS and Linux<br>
 <b>Status:</b> Early release<br>
 <b>Version:</b> <a href="https://github.com/MAECLY/versorium-app/releases/tag/v0.1.2">v0.1.2</a><br>
-<b>Downloads:</b> 251<br>
+<b>Downloads:</b> 252<br>
 <b>License:</b> AGPL-3.0</p>
 <p><a href="https://versorium.maecly.com/en/">Website</a> &nbsp;&nbsp; <a href="https://github.com/MAECLY/versorium-app/releases/latest">Download</a> &nbsp;&nbsp; <a href="https://github.com/MAECLY/versorium-app">Source</a></p>
 </details>
@@ -66,8 +66,8 @@ Local-first tools for problems I ran into myself. The apps work on your machine,
 <p>Finds the ROMs on your handheld's SD card that have no cover art and fills them in. Dry run first, undo afterwards.</p>
 <p><b>Runs on:</b> Windows, macOS and Linux · Desktop app and CLI<br>
 <b>Status:</b> First release<br>
-<b>Version:</b> <a href="https://github.com/MAECLY/coverly-roms/releases/tag/v0.6.4">v0.6.4</a><br>
-<b>Downloads:</b> 1,180<br>
+<b>Version:</b> <a href="https://github.com/MAECLY/coverly-roms/releases/tag/v0.6.5">v0.6.5</a><br>
+<b>Downloads:</b> 1,264<br>
 <b>License:</b> AGPL-3.0</p>
 <p><a href="https://coverly-roms.maecly.com/en/">Website</a> &nbsp;&nbsp; <a href="https://github.com/MAECLY/coverly-roms/releases/latest">Download</a> &nbsp;&nbsp; <a href="https://github.com/MAECLY/coverly-roms">Source</a></p>
 </details>
