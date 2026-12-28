@@ -19,7 +19,7 @@ Local-first tools for problems I ran into myself. The apps work on your machine,
 <p><b>Runs on:</b> Windows and macOS · Linux not yet tested on a real computer<br>
 <b>Status:</b> Pre-alpha preview<br>
 <b>Version:</b> <a href="https://github.com/MAECLY/pluryprint/releases/tag/v0.0.6">v0.0.6</a><br>
-<b>Downloads:</b> 605<br>
+<b>Downloads:</b> 608<br>
 <b>License:</b> AGPL-3.0</p>
 <p><a href="https://pluryprint.maecly.com/en/">Website</a> &nbsp;&nbsp; <a href="https://github.com/MAECLY/pluryprint/releases/latest">Download</a> &nbsp;&nbsp; <a href="https://github.com/MAECLY/pluryprint">Source</a></p>
 </details>
@@ -79,7 +79,7 @@ Local-first tools for problems I ran into myself. The apps work on your machine,
 <p><b>Runs on:</b> Chrome, Edge and Brave, with Manifest V3<br>
 <b>Status:</b> On the Chrome Web Store<br>
 <b>Version:</b> <a href="https://github.com/MAECLY/coverly-shelf/releases/tag/v0.2.0">v0.2.0</a><br>
-<b>Downloads:</b> 7 (3 on the Chrome Web Store as of Dec 24, 2026)<br>
+<b>Downloads:</b> 8 (3 on the Chrome Web Store as of Dec 24, 2026)<br>
 <b>License:</b> AGPL-3.0</p>
 <p><a href="https://coverly-shelf.maecly.com/en/">Website</a> &nbsp;&nbsp; <a href="https://chromewebstore.google.com/detail/coverly-shelf/ahafjflkfcijeoaggjhjpgekbchjpfie">Chrome Web Store</a> &nbsp;&nbsp; <a href="https://github.com/MAECLY/coverly-shelf">Source</a></p>
 </details>
