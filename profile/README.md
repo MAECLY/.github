@@ -19,7 +19,7 @@ Local-first tools for problems I ran into myself. The apps work on your machine,
 <p><b>Runs on:</b> Windows and macOS · Linux not yet tested on a real computer<br>
 <b>Status:</b> Pre-alpha preview<br>
 <b>Version:</b> <a href="https://github.com/MAECLY/pluryprint/releases/tag/v0.0.6">v0.0.6</a><br>
-<b>Downloads:</b> 608<br>
+<b>Downloads:</b> 609<br>
 <b>License:</b> AGPL-3.0</p>
 <p><a href="https://pluryprint.maecly.com/en/">Website</a> &nbsp;&nbsp; <a href="https://github.com/MAECLY/pluryprint/releases/latest">Download</a> &nbsp;&nbsp; <a href="https://github.com/MAECLY/pluryprint">Source</a></p>
 </details>
@@ -91,7 +91,7 @@ Local-first tools for problems I ran into myself. The apps work on your machine,
 <p><b>Runs on:</b> Stream Deck · Windows 11<br>
 <b>Status:</b> Stable<br>
 <b>Version:</b> <a href="https://github.com/MAECLY/gaming-toggles/releases/tag/v2.1.0">v2.1.0</a><br>
-<b>Downloads:</b> 589 (579 on the Elgato Marketplace as of Dec 25, 2026)<br>
+<b>Downloads:</b> 590 (579 on the Elgato Marketplace as of Dec 25, 2026)<br>
 <b>License:</b> MIT</p>
 <p><a href="https://gaming-toggles.maecly.com/en/">Website</a> &nbsp;&nbsp; <a href="https://marketplace.elgato.com/product/gaming-toggles-for-pc-404d89bd-746d-4d2e-ac66-ac87ef96d2e4">Elgato Marketplace</a> &nbsp;&nbsp; <a href="https://github.com/MAECLY/gaming-toggles">Source</a></p>
 </details>
