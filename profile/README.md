@@ -67,7 +67,7 @@ Local-first tools for problems I ran into myself. The apps work on your machine,
 <p><b>Runs on:</b> Windows, macOS and Linux · Desktop app and CLI<br>
 <b>Status:</b> First release<br>
 <b>Version:</b> <a href="https://github.com/MAECLY/coverly-roms/releases/tag/v0.6.5">v0.6.5</a><br>
-<b>Downloads:</b> 1,293<br>
+<b>Downloads:</b> 1,310<br>
 <b>License:</b> AGPL-3.0</p>
 <p><a href="https://coverly-roms.maecly.com/en/">Website</a> &nbsp;&nbsp; <a href="https://github.com/MAECLY/coverly-roms/releases/latest">Download</a> &nbsp;&nbsp; <a href="https://github.com/MAECLY/coverly-roms">Source</a></p>
 </details>
