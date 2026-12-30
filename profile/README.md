@@ -19,7 +19,7 @@ Local-first tools for problems I ran into myself. The apps work on your machine,
 <p><b>Runs on:</b> Windows and macOS · Linux not yet tested on a real computer<br>
 <b>Status:</b> Pre-alpha preview<br>
 <b>Version:</b> <a href="https://github.com/MAECLY/pluryprint/releases/tag/v0.0.6">v0.0.6</a><br>
-<b>Downloads:</b> 612<br>
+<b>Downloads:</b> 617<br>
 <b>License:</b> AGPL-3.0</p>
 <p><a href="https://pluryprint.maecly.com/en/">Website</a> &nbsp;&nbsp; <a href="https://github.com/MAECLY/pluryprint/releases/latest">Download</a> &nbsp;&nbsp; <a href="https://github.com/MAECLY/pluryprint">Source</a></p>
 </details>
@@ -31,7 +31,7 @@ Local-first tools for problems I ran into myself. The apps work on your machine,
 <p><b>Runs on:</b> Windows, macOS and Linux<br>
 <b>Status:</b> Early release<br>
 <b>Version:</b> <a href="https://github.com/MAECLY/versorium-app/releases/tag/v0.1.2">v0.1.2</a><br>
-<b>Downloads:</b> 252<br>
+<b>Downloads:</b> 260<br>
 <b>License:</b> AGPL-3.0</p>
 <p><a href="https://versorium.maecly.com/en/">Website</a> &nbsp;&nbsp; <a href="https://github.com/MAECLY/versorium-app/releases/latest">Download</a> &nbsp;&nbsp; <a href="https://github.com/MAECLY/versorium-app">Source</a></p>
 </details>
