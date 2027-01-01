@@ -19,7 +19,7 @@ Local-first tools for problems I ran into myself. The apps work on your machine,
 <p><b>Runs on:</b> Windows and macOS · Linux not yet tested on a real computer<br>
 <b>Status:</b> Pre-alpha preview<br>
 <b>Version:</b> <a href="https://github.com/MAECLY/pluryprint/releases/tag/v0.0.6">v0.0.6</a><br>
-<b>Downloads:</b> 622<br>
+<b>Downloads:</b> 623<br>
 <b>License:</b> AGPL-3.0</p>
 <p><a href="https://pluryprint.maecly.com/en/">Website</a> &nbsp;&nbsp; <a href="https://github.com/MAECLY/pluryprint/releases/latest">Download</a> &nbsp;&nbsp; <a href="https://github.com/MAECLY/pluryprint">Source</a></p>
 </details>
