@@ -43,7 +43,7 @@ Local-first tools for problems I ran into myself. The apps work on your machine,
 <p><b>Runs on:</b> Windows, macOS and Linux · x64 and ARM64<br>
 <b>Status:</b> Stable<br>
 <b>Version:</b> <a href="https://github.com/MAECLY/image-transform-lite/releases/tag/v1.7.0">v1.7.0</a><br>
-<b>Downloads:</b> 59<br>
+<b>Downloads:</b> 60<br>
 <b>License:</b> AGPL-3.0</p>
 <p><a href="https://image-lite.maecly.com/en">Website</a> &nbsp;&nbsp; <a href="https://github.com/MAECLY/image-transform-lite/releases/latest">Download</a> &nbsp;&nbsp; <a href="https://github.com/MAECLY/image-transform-lite">Source</a></p>
 </details>
